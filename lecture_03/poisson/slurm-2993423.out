@@ -1,0 +1,8 @@
+nb steps 2600 [l2 = 0.00499905]
+[ perf record: Woken up 2861 times to write data ]
+Warning:
+Processed 127767 events and lost 261 chunks!
+
+Check IO/CPU overload!
+
+[ perf record: Captured and wrote 1001.882 MB perf.data (124468 samples) ]

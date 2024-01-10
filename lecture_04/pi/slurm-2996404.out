@@ -1,0 +1,18 @@
+prank = 2, send = 6396524.926329
+prank = 2, sum = 6396524.926329
+prank = 2, pi = 3.141592653589786
+prank = 0, send = 7895822.393996
+prank = 0, sum = 31415926.535898
+computed pi                 = 3.141592653589786
+wall clock time (mpi_wtime) = 0.0747s with 5 process
+wall clock time (chrono)    = 0.07469s
+141592653589785
+prank = 4, send = 4426288.846956
+prank = 4, sum = 4426288.846956
+prank = 4, pi = 3.141592653589786
+prank = 3, send = 5372857.678119
+prank = 3, sum = 5372857.678119
+prank = 3, pi = 3.141592653589786
+prank = 1, send = 7324432.690499
+prank = 1, sum = 7324432.690499
+prank = 1, pi = 3.141592653589786

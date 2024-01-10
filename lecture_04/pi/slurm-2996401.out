@@ -1,0 +1,12 @@
+prank = 0, send = 7895822.393996
+computed pi                 = 3.141592653589786
+wall clock time (mpi_wtime) = 0.07353s with 5 process
+wall clock time (chrono)    = 0.07352s
+141592653589786prank = 2, send = 6396524.926329
+prank = 2, pi = 3.141593
+prank = 4, send = 4426288.846956
+prank = 4, pi = 3.141593
+prank = 1, send = 7324432.690499
+prank = 1, pi = 3.141593
+prank = 3, send = 5372857.678119
+prank = 3, pi = 3.141593

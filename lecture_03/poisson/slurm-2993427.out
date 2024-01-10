@@ -1,0 +1,26 @@
+nb steps 2600 [l2 = 0.00499905]
+
+ Performance counter stats for './poisson_ij':
+
+    21,805,603,215      L1-dcache-loads:u                                           
+    12,065,338,127      L1-dcache-load-misses:u   #   55.33% of all L1-dcache accesses
+
+      33.385707926 seconds time elapsed
+
+      33.306965000 seconds user
+       0.004986000 seconds sys
+
+
+nb steps 2600 [l2 = 0.00499905]
+
+ Performance counter stats for './poisson_ji':
+
+    21,805,603,005      L1-dcache-loads:u                                           
+    12,022,266,507      L1-dcache-load-misses:u   #   55.13% of all L1-dcache accesses
+
+      33.260359358 seconds time elapsed
+
+      33.183766000 seconds user
+       0.004985000 seconds sys
+
+

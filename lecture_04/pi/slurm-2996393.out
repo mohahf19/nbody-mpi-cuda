@@ -1,0 +1,30 @@
+recvbuf[0] = 7895822.393996
+recvbuf[1] = 7324432.690499
+recvbuf[2] = 6396524.926329
+recvbuf[3] = 5372857.678119
+recvbuf[4] = 4426288.846956
+computed pi                 = 0.789582239399566
+wall clock time (mpi_wtime) = 0.1534s with 5 process
+wall clock time (chrono)    = 0.1534s
+*** The MPI_Finalize() function was called after MPI_FINALIZE was invoked.
+*** This is disallowed by the MPI standard.
+*** Your MPI job will now abort.
+[h092:1109454] Local abort after MPI_FINALIZE started completed successfully, but am not able to aggregate error messages, and not able to guarantee that all other processes were killed!
+789582239399566*** The MPI_Finalize() function was called after MPI_FINALIZE was invoked.
+*** This is disallowed by the MPI standard.
+*** Your MPI job will now abort.
+[h092:1109458] Local abort after MPI_FINALIZE started completed successfully, but am not able to aggregate error messages, and not able to guarantee that all other processes were killed!
+*** The MPI_Finalize() function was called after MPI_FINALIZE was invoked.
+*** This is disallowed by the MPI standard.
+*** Your MPI job will now abort.
+[h092:1109455] Local abort after MPI_FINALIZE started completed successfully, but am not able to aggregate error messages, and not able to guarantee that all other processes were killed!
+*** The MPI_Finalize() function was called after MPI_FINALIZE was invoked.
+*** This is disallowed by the MPI standard.
+*** Your MPI job will now abort.
+[h092:1109457] Local abort after MPI_FINALIZE started completed successfully, but am not able to aggregate error messages, and not able to guarantee that all other processes were killed!
+*** The MPI_Finalize() function was called after MPI_FINALIZE was invoked.
+*** This is disallowed by the MPI standard.
+*** Your MPI job will now abort.
+[h092:1109456] Local abort after MPI_FINALIZE started completed successfully, but am not able to aggregate error messages, and not able to guarantee that all other processes were killed!
+srun: error: h092: tasks 0-4: Exited with exit code 1
+srun: launch/slurm: _step_signal: Terminating StepId=2996393.0

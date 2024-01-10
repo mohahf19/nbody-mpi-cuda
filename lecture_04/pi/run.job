@@ -1,0 +1,9 @@
+#!/bin/bash
+#SBATCH --reservation=Course-math-454-week
+#SBATCH --account=math-454
+#SBATCH -n 5
+
+module purge
+module load gcc openmpi 
+
+srun ./pi
