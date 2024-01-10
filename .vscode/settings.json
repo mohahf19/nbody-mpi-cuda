@@ -50,7 +50,9 @@
         "typeinfo": "cpp",
         "__hash_table": "c",
         "__node_handle": "c",
-        "__tuple": "c"
+        "__tuple": "c",
+        "parameters.h": "c",
+        "nbody_barneshut.h": "c"
     },
     "C_Cpp.errorSquiggles": "disabled"
 }

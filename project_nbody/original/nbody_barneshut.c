@@ -50,6 +50,12 @@ void nbodybarneshut(particle_t *array, int nbr_particles, int nbr_iterations)
 
     free(root1);
     free(root2);
+
+    printf("Final positions of the first 10 particles : \n");
+    for (n = 0; n < min(nbr_particles, 10); n++)
+    {
+        printf("Particle %d : (%f : %f : %f) \n", array[n].id, array[n].x, array[n].y, array[n].z);
+    }
 }
 
 /*
