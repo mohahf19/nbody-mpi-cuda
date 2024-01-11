@@ -1,0 +1,45 @@
+#!/bin/bash
+#SBATCH -n 256
+#SBATCH --contiguous
+#SBATCH --reservation=Course-math-454-final
+#SBATCH --account=math-454
+#SBATCH --time=01:00:00
+#SBATCH --qos=parallel
+
+# module purge
+# module load intel intel-oneapi-mpi
+# make clean && make
+
+# strong scaling
+cp /dev/null results/strong.txt
+echo "num_particles num_iterations num_processes time\n" >> results/strong.txt
+touch results/strong.txt
+echo "Strong scaling results"
+echo "======================"
+for i in 1 2 4 8 16 32 64 128 256; do
+    # for each file in the strong scaling directory
+    for file in $(ls -v ../examples/generated/strong); do
+        echo "Running $file with $i processes"
+        if [ $i -gt 36 ]; then
+            srun -n $i nbody-code "../examples/generated/strong/$file" >> results/strong.txt
+        else  
+            srun -n $i --nodes=1 nbody-code "../examples/generated/strong/$file" >> results/strong.txt
+        fi
+    done
+done
+
+# weak scaling
+cp /dev/null results/weak.txt
+echo "num_particles num_iterations num_processes time\n" >> results/weak.txt
+echo "Weak scaling results"
+echo "===================="
+for file in $(ls -v ../examples/generated/weak); do
+    filename_without_extension=$(basename "$file" .txt)
+    num_particles=$(echo $filename_without_extension | cut -d'_' -f1)
+    num_processes=$(echo $filename_without_extension | cut -d'_' -f2)
+    if [ $num_processes  -gt 36 ]; then
+        srun -n $num_processes nbody-code "../examples/generated/weak/$file" >> results/weak.txt
+    else
+        srun -n $num_processes --nodes=1 nbody-code "../examples/generated/weak/$file" >> results/weak.txt
+    fi
+done

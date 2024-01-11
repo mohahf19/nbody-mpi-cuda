@@ -75,22 +75,19 @@ void nbodybarneshut(particle_t *array, int nbr_particles, int nbr_iterations, MP
         clean_tree(root2);
     }
 
+    // if (rank == 0)
+    // {
+    //     printf("It remains %d particles in space \n", root1->sub_nbr_particles);
+    //     printf("Final positions of the first 10 particles : \n");
+    //     for (n = 0; n < min(nbr_particles, 10); n++)
+    //     {
+    //         printf("Particle %d : (%f : %f : %f) \n", array[n].id, array[n].x, array[n].y, array[n].z);
+    //     }
+    // }
     clean_tree(root1);
     clean_tree(root2);
-
     free(root1);
     free(root2);
-
-    MPI_Barrier(MPI_COMM_WORLD);
-    if (rank == 0)
-    {
-        printf("It remains %d particles in space \n", root1->sub_nbr_particles);
-        printf("Final positions of the first 10 particles : \n");
-        for (n = 0; n < min(nbr_particles, 10); n++)
-        {
-            printf("Particle %d : (%f : %f : %f) \n", array[n].id, array[n].x, array[n].y, array[n].z);
-        }
-    }
 }
 
 /*

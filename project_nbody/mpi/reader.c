@@ -35,7 +35,7 @@ particle_t *read_test_case(const char *__restrict__ fn)
     }
     rewind(f);
     fscanf(f, "%d", &nbr_particles);
-    printf("Reading file ... ");
+    // printf("Reading file ... ");
     mat = (particle_t *)malloc(nbr_particles * sizeof(particle_t));
 
     /*
@@ -62,7 +62,7 @@ particle_t *read_test_case(const char *__restrict__ fn)
         mat[i].fy = 0.;
         mat[i].fz = 0.;
     }
-    printf("OK\n");
+    // printf("OK\n");
 
     if (f != stdin)
         fclose(f);

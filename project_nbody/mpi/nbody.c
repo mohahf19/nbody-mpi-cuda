@@ -75,8 +75,8 @@ int main(int argc, char **argv)
 
     nbr_iterations = NBRITERATIONS;
 
-    if (rank == 0)
-        print_parameters();
+    // if (rank == 0)
+    //     print_parameters();
 
     if (argc < 2)
     {
@@ -85,10 +85,10 @@ int main(int argc, char **argv)
     }
     else if (rank == 0)
     {
-        printf("Read data from file \n");
+        // printf("Read data from file \n");
         nbr_particles = get_nbr_particles(argv[1]);
         array = read_test_case(argv[1]);
-        printf("Number of particles : %d\n", nbr_particles);
+        // printf("Number of particles : %d\n", nbr_particles);
         MPI_Bcast(&nbr_particles, 1, MPI_INT, 0, MPI_COMM_WORLD);
         MPI_Bcast(array, nbr_particles, MPI_PARTICLE, 0, MPI_COMM_WORLD);
     }
@@ -106,14 +106,16 @@ int main(int argc, char **argv)
         MPI_Finalize();
         exit(0);
     }
-    if (rank == 0)
-        printf("BARNES-HUT simulation starting \n");
+    // if (rank == 0)
+    //     printf("BARNES-HUT simulation starting \n");
     t1 = second();
     nbodybarneshut(array, nbr_particles, nbr_iterations, MPI_PARTICLE, rank, size);
     t2 = second();
-    if (rank == 0)
-        printf("N-Body barnes-hut for %d particles : %f [s] \n", nbr_particles, (t2 - t1));
+    // if (rank == 0)
+    // printf("N-Body barnes-hut for %d particles : %f [s] \n", nbr_particles, (t2 - t1));
     free(array);
+    if (rank == 0)
+        printf("%d %d %d %f\n", nbr_particles, nbr_iterations, size, (t2 - t1));
 
     MPI_Finalize();
     return 0;
