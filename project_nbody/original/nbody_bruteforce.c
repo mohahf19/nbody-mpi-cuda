@@ -36,6 +36,11 @@ void nbodybruteforce(particle_t *array, int nbr_particles, int nbr_iterations)
         }
         update_positions(array, nbr_particles, step);
     }
+    for (int i = 0; i < min(nbr_particles, 10); i++)
+    {
+        // print particle location
+        printf("Particle %d: %f %f %f\n", i, array[i].x, array[i].y, array[i].z);
+    }
 }
 
 /*
