@@ -12,23 +12,23 @@ void nbodybarneshut(particle_t *array, int nbr_particles, int nbr_iterations)
     node *root;
     particle_t tmp;
 
-    printf("Creation of the tree ...");
+    // printf("Creation of the tree ...");
     root1 = malloc(sizeof(node));
     root2 = malloc(sizeof(node));
     tmp = getMinMax(array, nbr_particles);
     init_tree(&tmp, root1);
     init_tree(&tmp, root2);
-    printf("OK \n");
+    // printf("OK \n");
 
-    printf("Construction of the tree from file ...");
+    // printf("Construction of the tree from file ...");
     construct_bh_tree(array, root1, nbr_particles);
-    printf("OK \n");
-    printf("Init forces ...");
+    // printf("OK \n");
+    // printf("Init forces ...");
     // compute_force_in_node(root1, root1);
-    printf(" OK \n");
+    // printf(" OK \n");
     for (n = 0; n < nbr_iterations; n++)
     {
-        printf("ITERATION %d \n", n);
+        // printf("ITERATION %d \n", n);
         // this step computes all the forces on the particles in a node (root1) and stores them inside the particles
         compute_force_in_node(root1, root1);
         // this does nothing
@@ -43,7 +43,7 @@ void nbodybarneshut(particle_t *array, int nbr_particles, int nbr_iterations)
         clean_tree(root2);
     }
 
-    printf("It remains %d particles in space \n", root1->sub_nbr_particles);
+    // printf("It remains %d particles in space \n", root1->sub_nbr_particles);
 
     clean_tree(root1);
     clean_tree(root2);
@@ -51,11 +51,11 @@ void nbodybarneshut(particle_t *array, int nbr_particles, int nbr_iterations)
     free(root1);
     free(root2);
 
-    printf("Final positions of the first 10 particles : \n");
-    for (n = 0; n < min(nbr_particles, 10); n++)
-    {
-        printf("Particle %d : (%f : %f : %f) \n", array[n].id, array[n].x, array[n].y, array[n].z);
-    }
+    // printf("Final positions of the first 10 particles : \n");
+    // for (n = 0; n < min(nbr_particles, 10); n++)
+    // {
+    //     printf("Particle %d : (%f : %f : %f) \n", array[n].id, array[n].x, array[n].y, array[n].z);
+    // }
 }
 
 /*

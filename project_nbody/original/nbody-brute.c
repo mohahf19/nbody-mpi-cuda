@@ -5,7 +5,6 @@
 #include <stddef.h>
 #include "parameters.h"
 #include "nbody_bruteforce.h"
-#include "nbody_barneshut.h"
 #include "reader.h"
 #include <sys/time.h>
 
@@ -54,7 +53,7 @@ int main(int argc, char **argv)
 
     nbr_iterations = NBRITERATIONS;
 
-    print_parameters();
+    // print_parameters();
 
     if (argc < 2)
     {
@@ -63,26 +62,21 @@ int main(int argc, char **argv)
     }
     else
     {
-        printf("Read data from file \n");
+        // printf("Read data from file \n");
         nbr_particles = get_nbr_particles(argv[1]);
         array = read_test_case(argv[1]);
-        printf("Number of particles : %d\n", nbr_particles);
+        // printf("Number of particles : %d\n", nbr_particles);
     }
 
-    printf("BRUTE FORCE simulation starting \n");
+    // printf("BRUTE FORCE simulation starting \n");
     t1 = second();
     nbodybruteforce(array, nbr_particles, nbr_iterations);
     t2 = second();
-    printf("N-Body brute force for %d particles : %f [s] \n", nbr_iterations, (t2 - t1));
+    // printf("N-Body brute force for %d particles : %f [s] \n", nbr_iterations, (t2 - t1));
 
-    // printf("BARNES-HUT simulation starting \n");
-    // array = read_test_case(argv[1]);
-    // t1 = second();
-    // nbodybarneshut(array, nbr_particles, nbr_iterations);
-    // t2 = second();
-    // printf("N-Body barnes-hut for %d particles : %f [s] \n", nbr_particles, (t2 - t1));
     free(array);
 
-    printf("Simulation finished \n");
+    printf("%d %d %d %f\n", nbr_particles, nbr_iterations, 1, (t2 - t1));
+    // printf("Simulation finished \n");
     return 0;
 }

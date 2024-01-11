@@ -1,0 +1,22 @@
+#!/bin/bash
+#SBATCH --contiguous
+#SBATCH --reservation=Course-math-454-final
+#SBATCH --account=math-454
+#SBATCH --time=01:00:00
+
+make clean && make
+
+# strong scaling
+cp /dev/null results/brute_force.txt
+cp /dev/null results/barneshut.txt
+echo "num_particles num_iterations num_processes time" >> results/brute_force.txt
+echo "num_particles num_iterations num_processes time" >> results/barneshut.txt
+for file in $(ls -v ../examples/generated/strong); do
+    echo "Running $file"
+    num_particles=$(basename "$file" .txt)
+    filepath="../examples/generated/strong/$file"
+    if [ $num_particles -lt 40000 ]; then
+        srun -n 1 nbody-code-brute $filepath >> results/brute_force.txt
+    fi
+    srun -n 1 nbody-code-barnes $filepath >> results/barneshut.txt
+done

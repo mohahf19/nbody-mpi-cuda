@@ -3,20 +3,6 @@
 #include <math.h>
 
 /*
-Min and max functions
-*/
-
-double max(double x, double y)
-{
-    return ((x) > (y) ? (x) : (y));
-}
-
-double min(double x, double y)
-{
-    return ((x) < (y) ? (x) : (y));
-}
-
-/*
 Implementation of a simple N-Body code in brute force.
 The parallelization target is CUDA
 Input format is
@@ -28,7 +14,7 @@ void nbodybruteforce(particle_t *array, int nbr_particles, int nbr_iterations)
     double step = 1.;
     for (n = 0; n < nbr_iterations; n++)
     {
-        printf("ITERATION %d \n", n);
+        // printf("ITERATION %d \n", n);
         // This loop can be optimized using CUDA
         for (i = 0; i < nbr_particles; i++)
         {
@@ -36,11 +22,11 @@ void nbodybruteforce(particle_t *array, int nbr_particles, int nbr_iterations)
         }
         update_positions(array, nbr_particles, step);
     }
-    for (int i = 0; i < min(nbr_particles, 10); i++)
-    {
-        // print particle location
-        printf("Particle %d: %f %f %f\n", i, array[i].x, array[i].y, array[i].z);
-    }
+    // for (int i = 0; i < min(nbr_particles, 10); i++)
+    // {
+    //     // print particle location
+    //     printf("Particle %d: %f %f %f\n", i, array[i].x, array[i].y, array[i].z);
+    // }
 }
 
 /*
