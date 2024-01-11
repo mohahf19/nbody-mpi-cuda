@@ -12,7 +12,7 @@
 
 # strong scaling
 cp /dev/null results/strong.txt
-echo "num_particles num_iterations num_processes time\n" >> results/strong.txt
+echo "num_particles num_iterations num_processes time" >> results/strong.txt
 touch results/strong.txt
 echo "Strong scaling results"
 echo "======================"
@@ -30,13 +30,14 @@ done
 
 # weak scaling
 cp /dev/null results/weak.txt
-echo "num_particles num_iterations num_processes time\n" >> results/weak.txt
+echo "num_particles num_iterations num_processes time" >> results/weak.txt
 echo "Weak scaling results"
 echo "===================="
 for file in $(ls -v ../examples/generated/weak); do
     filename_without_extension=$(basename "$file" .txt)
     num_particles=$(echo $filename_without_extension | cut -d'_' -f1)
     num_processes=$(echo $filename_without_extension | cut -d'_' -f2)
+    echo "Running $file with $num_processes processes"
     if [ $num_processes  -gt 36 ]; then
         srun -n $num_processes nbody-code "../examples/generated/weak/$file" >> results/weak.txt
     else

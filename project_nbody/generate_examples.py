@@ -11,7 +11,7 @@ parser = argparse.ArgumentParser(
 parser.add_argument(
     "--strong-min-n",
     type=int,
-    default=2**5,
+    default=2**10,
     help="Minimum number of bodies for strong scaling.",
 )
 
@@ -94,6 +94,7 @@ class Particle:
 
 
 def generate_and_write_example(n: int, filepath: Path) -> None:
+    print("Writing to file", filepath)
     with open(filepath, "w") as f:
         f.write(f"{n}\n")
         for ind in range(1, n + 1):
@@ -135,6 +136,8 @@ for power in range(
         )
     )
     print(
-        f"Work with {num_processes} processes: {num_processes *n_particles_p * math.log(n_particles_p):.3f}"
+        f"Work with {num_processes} processes: {num_processes *n_particles_p * math.log(n_particles_p):.3f} using {n_particles_p} particles"
     )
-    generate_and_write_example(n_particles, weak_examples / f"{n_particles}.txt")
+    generate_and_write_example(
+        n_particles_p, weak_examples / f"{n_particles_p}_{num_processes}.txt"
+    )
