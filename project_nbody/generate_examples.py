@@ -24,7 +24,7 @@ parser.add_argument(
 
 
 parser.add_argument(
-    "--weak-n", type=int, default=2**20, help="Number of bodies for weak scaling."
+    "--weak-n", type=int, default=2**15, help="Number of bodies for weak scaling."
 )
 
 parser.add_argument(
@@ -114,12 +114,12 @@ weak_examples.mkdir(parents=True, exist_ok=True)
 strong_examples = generated_examples / "strong"
 strong_examples.mkdir(parents=True, exist_ok=True)
 
-# Strong scaling
-for power in range(
-    int(math.log2(args.strong_min_n)), int(math.log2(args.strong_max_n)) + 1
-):
-    n_particles = 2**power
-    generate_and_write_example(n_particles, strong_examples / f"{n_particles}.txt")
+# # Strong scaling
+# for power in range(
+#     int(math.log2(args.strong_min_n)), int(math.log2(args.strong_max_n)) + 1
+# ):
+#     n_particles = 2**power
+#     generate_and_write_example(n_particles, strong_examples / f"{n_particles}.txt")
 
 
 # Weak scaling
@@ -132,11 +132,11 @@ for power in range(
     num_processes = 2**power
     n_particles_p = int(
         math.exp(
-            lambertw(args.weak_n * math.log(args.weak_n) / (1.0 * num_processes)).real
+            lambertw(args.weak_n * math.log(args.weak_n) * num_processes).real
         )
     )
     print(
-        f"Work with {num_processes} processes: {num_processes *n_particles_p * math.log(n_particles_p):.3f} using {n_particles_p} particles"
+        f"Work with {num_processes} processes per process: {n_particles_p * math.log(n_particles_p) / num_processes:.3f} using {n_particles_p} particles"
     )
     generate_and_write_example(
         n_particles_p, weak_examples / f"{n_particles_p}_{num_processes}.txt"

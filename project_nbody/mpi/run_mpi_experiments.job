@@ -6,11 +6,11 @@
 #SBATCH --time=01:00:00
 #SBATCH --qos=parallel
 
-# module purge
-# module load intel intel-oneapi-mpi
-# make clean && make
+module purge
+module load intel intel-oneapi-mpi
+make clean && make
 
-# strong scaling
+strong scaling
 cp /dev/null results/strong.txt
 echo "num_particles num_iterations num_processes time" >> results/strong.txt
 touch results/strong.txt

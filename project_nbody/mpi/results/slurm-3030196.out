@@ -1,0 +1,19 @@
+rm -Rf nbody-code *.o *~  gmon.out
+mpiicpc -Wall -Wextra -pedantic -O3    -c -o nbody.o nbody.c
+mpiicpc -Wall -Wextra -pedantic -O3    -c -o reader.o reader.c
+mpiicpc -Wall -Wextra -pedantic -O3    -c -o nbody_mpi_barneshut.o nbody_mpi_barneshut.c
+remark #11074: Inlining inhibited by limit max-size 
+remark #11076: To get full report use -qopt-report=4 -qopt-report-phase ipo
+mpiicpc -Wall -Wextra -pedantic -O3    -c -o utils.o utils.c
+mpiicpc nbody.o reader.o nbody_mpi_barneshut.o utils.o -lm -lm  -o nbody-code
+Weak scaling results
+====================
+Running 32767_1.txt with 1 processes
+Running 61769_2.txt with 2 processes
+Running 116794_4.txt with 4 processes
+Running 221447_8.txt with 8 processes
+Running 420929_16.txt with 16 processes
+Running 801943_32.txt with 32 processes
+Running 1531058_64.txt with 64 processes
+Running 2928731_128.txt with 128 processes
+Running 5612318_256.txt with 256 processes
