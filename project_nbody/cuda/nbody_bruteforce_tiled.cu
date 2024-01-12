@@ -3,6 +3,20 @@
 #include <math.h>
 #include <cuda_runtime.h>
 
+#define CUDA_CHECK(ans)                       \
+    {                                         \
+        gpuAssert((ans), __FILE__, __LINE__); \
+    }
+inline void gpuAssert(cudaError_t code, const char *file, int line, bool abort = true)
+{
+    if (code != cudaSuccess)
+    {
+        fprintf(stderr, "GPUassert: %s %s %d\n", cudaGetErrorString(code), file, line);
+        if (abort)
+            exit(code);
+    }
+}
+
 /// @brief Updates and computes the acceleration of body_i due to the gravitational force exerted by body_j
 /// @param body_i
 /// @param body_j
@@ -133,12 +147,11 @@ void nbodybruteforce(particle_t *array, int nbr_particles, int nbr_iterations, d
     {
         int sharedMemorySize = blockSize.x * sizeof(float4);
         compute_accelerations_tiled<<<gridSize, blockSize, sharedMemorySize>>>(particlePositions, particleAccelerations, nbr_particles);
-        cudaDeviceSynchronize();
 
         // move particles
         update_particles<<<gridSize, blockSize>>>(cudaParticles, particlePositions, particleAccelerations, nbr_particles, step);
-        cudaDeviceSynchronize();
     }
+    CUDA_CHECK(cudaDeviceSynchronize());
 
     for (int i = 0; i < nbr_particles; i++)
     {
@@ -149,7 +162,7 @@ void nbodybruteforce(particle_t *array, int nbr_particles, int nbr_iterations, d
     // {
     //     printf("Particle %d: x: %f, y: %f, z: %f\n", i, array[i].x, array[i].y, array[i].z);
     // }
-    cudaFree(particlePositions);
-    cudaFree(particleAccelerations);
-    cudaFree(cudaParticles);
+    CUDA_CHECK(cudaFree(particlePositions));
+    CUDA_CHECK(cudaFree(particleAccelerations));
+    CUDA_CHECK(cudaFree(cudaParticles));
 }
