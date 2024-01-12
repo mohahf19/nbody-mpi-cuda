@@ -1,3 +1,4 @@
+num_particles num_iterations threads_per_block time
 1024 4 1 0.094476
 2048 4 1 0.081305
 4096 4 1 0.093586

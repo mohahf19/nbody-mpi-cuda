@@ -13,7 +13,7 @@ module load gcc cuda
 make clean && make
 
 cp /dev/null results/cuda_tiled.txt
-echo "num_particles num_iterations threads_per_block time" >> results/cuda.txt
+echo "num_particles num_iterations threads_per_block time" >> results/cuda_tiled.txt
 for i in 1 2 4 8 16 32 64 128 256 512 1024; do
     for file in $(ls -v ../examples/generated/strong); do
         num_particles=$(basename "$file" .txt)
