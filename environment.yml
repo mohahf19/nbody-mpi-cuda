@@ -1,0 +1,10 @@
+name: math-454
+channels:
+  - conda-forge
+dependencies:
+  - python
+  - seaborn
+  - jupyter
+  - pip
+  - pip:
+      - matplotlib
