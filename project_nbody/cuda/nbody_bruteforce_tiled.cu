@@ -143,9 +143,11 @@ void nbodybruteforce(particle_t *array, int nbr_particles, int nbr_iterations, d
     int n;
     double step = 1.;
 
+    // Node: we do not need to call cudaDeviceSynchronize() after each kernel call
+    // since the kernels are executed sequentially if they are on the same stream
+    int sharedMemorySize = blockSize.x * sizeof(float4);
     for (n = 0; n < nbr_iterations; n++)
     {
-        int sharedMemorySize = blockSize.x * sizeof(float4);
         compute_accelerations_tiled<<<gridSize, blockSize, sharedMemorySize>>>(particlePositions, particleAccelerations, nbr_particles);
 
         // move particles
