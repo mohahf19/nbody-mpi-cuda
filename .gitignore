@@ -1,2 +1,7 @@
 **/examples/generated/*
 **.DS_Store
+*.o
+GadgetToAscii
+mpi/nbody-code
+original/nbody-code-*
+cuda/nbody-code*

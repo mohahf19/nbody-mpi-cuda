@@ -1,8 +1,0 @@
-computed pi                 = 3.141592653589786
-wall clock time (mpi_wtime) = 0.003876s with 5 process
-wall clock time (chrono)    = 0.003869s
-141592653589785
-prank = 4, pi = 9.881312916824931e-324
-prank = 2, pi = 0
-prank = 1, pi = 3.460949315304378e-316
-prank = 3, pi = 0
