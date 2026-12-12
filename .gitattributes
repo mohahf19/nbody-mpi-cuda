@@ -1,0 +1,5 @@
+# Keep the GitHub language bar on the C, CUDA and MPI code
+*.ipynb linguist-documentation
+examples/** linguist-vendored
+original/** linguist-vendored
+GadgetToAscii.c linguist-vendored
